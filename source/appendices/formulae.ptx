@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<appendix xml:id="physics-formulae"><title>Formula Reference</title><section><title>Linear Motion</title><p>For constant acceleration:</p><me>v=u+at</me><me>s=ut+\frac12at^2</me><me>v^2=u^2+2as</me><p>More formulae will be added alongside the teaching chapters. Check units and assumptions before substituting values.</p></section></appendix>

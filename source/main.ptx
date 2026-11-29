@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pretext xmlns:xi="http://www.w3.org/2001/XInclude" xml:lang="en-GB"><book xml:id="well-connected-physics"><title>Well Connected Physics</title><subtitle>Observe. Model. Investigate. Connect.</subtitle><frontmatter><bibinfo><author><personname>Ronan Downes</personname></author></bibinfo><titlepage><titlepage-items/></titlepage><preface xml:id="physics-preface"><title>Preface</title><p>Physics connects observations of the world with models, mathematical relationships and experimental evidence. This book is being developed for Leaving Certificate Ordinary and Higher Level students.</p><p>Read actively: predict, draw, measure, calculate, explain and question. Revisit earlier mathematics when necessary and make connections between physical phenomena.</p></preface><preface xml:id="physics-approach"><title>Our Approach to Learning Physics</title><p>We start with observable phenomena and develop precise language, diagrams, mathematical models and experimental methods. Worked examples are followed by scaffolded and independent practice. Higher Level material is identified explicitly. The Nature of Science connects all four contextual strands.</p><p>Use <xref ref="physics-learning-outcomes" text="title"/> for the curriculum map and <xref ref="physics-investigations" text="title"/> for investigative skills. Assessment requirements belong in the back matter, leaving the teaching chapters focused on physics.</p></preface></frontmatter><part xml:id="strand-1"><title>Forces and Motion</title>
+<xi:include href="chapters/physics-1-1.ptx"/>
+<xi:include href="chapters/physics-1-2.ptx"/>
+<xi:include href="chapters/physics-1-3.ptx"/>
+<xi:include href="chapters/physics-1-4.ptx"/>
+<xi:include href="chapters/physics-1-5.ptx"/>
+<xi:include href="chapters/physics-1-6.ptx"/>
+</part>
+<part xml:id="strand-2"><title>Wave Motion and Energy Transfer</title>
+<xi:include href="chapters/physics-2-1.ptx"/>
+<xi:include href="chapters/physics-2-2.ptx"/>
+<xi:include href="chapters/physics-2-3.ptx"/>
+<xi:include href="chapters/physics-2-4.ptx"/>
+<xi:include href="chapters/physics-2-5.ptx"/>
+<xi:include href="chapters/physics-2-6.ptx"/>
+<xi:include href="chapters/physics-2-7.ptx"/>
+</part>
+<part xml:id="strand-3"><title>Electric and Magnetic Fields and their Interactions</title>
+<xi:include href="chapters/physics-3-1.ptx"/>
+<xi:include href="chapters/physics-3-2.ptx"/>
+<xi:include href="chapters/physics-3-3.ptx"/>
+<xi:include href="chapters/physics-3-4.ptx"/>
+<xi:include href="chapters/physics-3-5.ptx"/>
+<xi:include href="chapters/physics-3-6.ptx"/>
+</part>
+<part xml:id="strand-4"><title>Modern Physics — Atomic and Nuclear</title>
+<xi:include href="chapters/physics-4-1.ptx"/>
+<xi:include href="chapters/physics-4-2.ptx"/>
+<xi:include href="chapters/physics-4-3.ptx"/>
+<xi:include href="chapters/physics-4-4.ptx"/>
+<xi:include href="chapters/physics-4-5.ptx"/>
+<xi:include href="chapters/physics-4-6.ptx"/>
+</part>
+<backmatter><xi:include href="appendices/learning-outcomes.ptx"/><xi:include href="appendices/reference.ptx"/><xi:include href="appendices/investigations.ptx"/><xi:include href="appendices/aac.ptx"/><xi:include href="appendices/formulae.ptx"/></backmatter></book></pretext>
