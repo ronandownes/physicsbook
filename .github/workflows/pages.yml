@@ -1,0 +1,71 @@
+name: Build and publish Well Connected Physics
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install PreTeXt
+        run: python -m pip install -r requirements.txt
+      - name: Validate source structure
+        run: |
+          python - <<'PY'
+          from lxml import etree
+          doc = etree.parse('source/main.ptx')
+          doc.xinclude()
+          assert len(doc.findall('.//part')) == 4
+          assert len(doc.findall('.//part/chapter')) == 25
+          print('Verified four strands and 25 chapters')
+          PY
+      - name: Build native web book
+        run: pretext build web
+      - name: Apply shared Well Connected navigation and favicon
+        run: |
+          set -euo pipefail
+          node --check assets/quick-links.js
+          cp assets/quick-links.js assets/well-connected-favicon.svg output/web/
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          root = Path('output/web')
+          assert (root/'index.html').is_file(), 'Missing web entry point'
+          count=0
+          for p in root.glob('*.html'):
+              s=p.read_text(encoding='utf-8')
+              if '</head>' not in s or '</body>' not in s:
+                  continue
+              s=re.sub(r'<link\b[^>]*\brel\s*=\s*["\x27][^"\x27]*\bicon\b[^"\x27]*["\x27][^>]*>', '', s, flags=re.I)
+              s=s.replace('</head>', '<link rel="icon" type="image/svg+xml" href="well-connected-favicon.svg"/>\n</head>', 1)
+              s=s.replace('</body>', '<script defer src="quick-links.js"></script>\n</body>', 1)
+              p.write_text(s, encoding='utf-8')
+              count+=1
+          assert count >= 25, f'Only {count} HTML pages branded'
+          print(f'Branded {count} pages')
+          PY
+          touch output/web/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: output/web
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
