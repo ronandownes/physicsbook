@@ -57,6 +57,18 @@ jobs:
           print(f'Branded {count} pages')
           PY
           touch output/web/.nojekyll
+      - name: Install book landing page
+        run: |
+          set -euo pipefail
+          test -s output/web/index.html
+          for n in 1 2 3 4; do test -s "output/web/strand-$n.html"; done
+          cp output/web/index.html output/web/read.html
+          cp assets/landing.html output/web/index.html
+          if [ -f assets/well-connected-physics-cover.webp ]; then
+            cp assets/well-connected-physics-cover.webp output/web/
+          fi
+          test -s output/web/read.html
+          test -s output/web/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output/web
