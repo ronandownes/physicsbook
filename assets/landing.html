@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Well Connected Physics | Ronan Downes</title>
+<meta name="description" content="Leaving Certificate Physics, Ordinary and Higher Level, following the specification introduced in September 2025.">
+<link rel="icon" href="well-connected-favicon.svg" type="image/svg+xml">
+<style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2b34;
+      --muted: #596971;
+      --paper: #f7f8f6;
+      --white: #fff;
+      --blue: #246786;
+      --blue-deep: #174b68;
+      --red: #c83c3b;
+      --green: #378d4f;
+      --line: #dce4e6;
+      --soft-blue: #edf4f7;
+      --soft-red: #faf0f0;
+      --soft-green: #eff6f0;
+      --shadow: 0 18px 48px rgba(29, 43, 52, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue-deep); text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+    .skip-link {
+      position: absolute; left: 1rem; top: -5rem; z-index: 20;
+      background: var(--white); padding: .65rem 1rem; border-radius: .4rem;
+    }
+    .skip-link:focus { top: 1rem; }
+    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin: 0 auto; }
+    .site-header { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--line); }
+    .header-inner {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 1.5rem;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: .75rem;
+      color: var(--ink); text-decoration: none; font-weight: 720; letter-spacing: -.02em;
+      font-size: 1.15rem; white-space: nowrap;
+    }
+    .brand img { width: 38px; height: 38px; }
+    .main-nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+    .main-nav a { color: var(--muted); font-size: .94rem; text-decoration: none; }
+    .main-nav a:hover { color: var(--blue-deep); text-decoration: underline; }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(250px, .8fr);
+      align-items: center; gap: clamp(2rem, 6vw, 5rem);
+      padding: clamp(3.2rem, 7vw, 6rem) 0;
+    }
+    .eyebrow {
+      margin: 0 0 .65rem; color: var(--blue); font-size: .82rem;
+      font-weight: 760; letter-spacing: .12em; text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 13ch; margin-bottom: .45rem;
+      font: 700 clamp(2.7rem, 6vw, 4.8rem)/1.04 Georgia, "Times New Roman", serif;
+      letter-spacing: -.04em;
+    }
+    .tagline {
+      margin-bottom: 1.15rem; color: var(--blue-deep);
+      font: 1.55rem/1.25 Georgia, "Times New Roman", serif;
+    }
+    .hero-copy > p:not(.eyebrow):not(.tagline) {
+      max-width: 58ch; color: var(--muted); font-size: 1.08rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin: 1.65rem 0 1rem; }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center;
+      border: 2px solid var(--blue); border-radius: .5rem; padding: .55rem 1.05rem;
+      font-weight: 700; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(29,43,52,.12); }
+    .button-primary { background: var(--blue); color: var(--white); }
+    .button-primary:hover { background: var(--blue-deep); color: var(--white); }
+    .button-secondary { background: var(--white); color: var(--blue-deep); }
+    .hero-note { margin: .75rem 0 0; color: var(--muted); font-size: .91rem; }
+    .book-figure { margin: 0; justify-self: center; width: min(100%, 340px); }
+    .book-cover {
+      display: block; width: 100%; height: auto; border-radius: .25rem;
+      box-shadow: var(--shadow);
+    }
+    figcaption { margin-top: .9rem; color: var(--muted); text-align: center; font-size: .9rem; }
+    .quick-facts {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      margin: 0 0 clamp(3.5rem, 7vw, 5.5rem);
+      border: 1px solid var(--line); border-radius: .8rem; background: var(--white);
+      overflow: hidden;
+    }
+    .quick-facts div { padding: 1rem 1.2rem; text-align: center; color: var(--muted); }
+    .quick-facts div + div { border-left: 1px solid var(--line); }
+    .quick-facts strong { display: block; color: var(--ink); font-size: .98rem; }
+    .section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+    .section-white { background: var(--white); }
+    .section-heading { max-width: 720px; margin-bottom: 2rem; }
+    h2 {
+      margin-bottom: .55rem; font: 700 clamp(2rem, 4vw, 3rem)/1.12 Georgia, "Times New Roman", serif;
+      letter-spacing: -.025em;
+    }
+    .section-heading > p:last-child { color: var(--muted); font-size: 1.04rem; }
+    .approach-grid, .strand-grid, .format-grid {
+      display: grid; gap: 1rem;
+    }
+    .approach-grid { grid-template-columns: repeat(3, 1fr); }
+    .strand-grid { grid-template-columns: repeat(4, 1fr); }
+    .format-grid { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      height: 100%; padding: 1.35rem; border: 1px solid var(--line); border-radius: .75rem;
+      background: var(--white);
+    }
+    .approach-card:nth-child(1) { border-top: 4px solid var(--blue); }
+    .approach-card:nth-child(2) { border-top: 4px solid var(--red); }
+    .approach-card:nth-child(3) { border-top: 4px solid var(--green); }
+    .step {
+      display: inline-block; margin-bottom: .7rem; color: var(--muted);
+      font-size: .8rem; font-weight: 750; letter-spacing: .1em;
+    }
+    h3 { margin-bottom: .45rem; font-size: 1.15rem; }
+    .card p { margin-bottom: 0; color: var(--muted); }
+    .strand-card { background: var(--soft-blue); border-color: #e2edf1; }
+    .strand-card:nth-child(2) { background: var(--soft-red); border-color: #f0dfdf; }
+    .strand-card:nth-child(3) { background: var(--soft-green); border-color: #deeadf; }
+    .strand-card:nth-child(4) { background: #f1f0f5; border-color: #e6e2ec; }
+    .strand-card h3 { color: var(--ink); }
+    .course-note { margin: 1.25rem 0 0; color: var(--muted); }
+    .format-card { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; }
+    .format-card .button { margin-top: auto; }
+    .format-label {
+      display: inline-block; padding: .25rem .55rem; border-radius: 999px;
+      background: var(--soft-blue); color: var(--blue-deep); font-size: .78rem;
+      font-weight: 750; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .format-card p { margin-bottom: .2rem; }
+    .format-card h3 { font: 700 1.5rem/1.2 Georgia, "Times New Roman", serif; }
+    .site-footer { padding: 2rem 0; background: #eaf0f1; color: var(--muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; }
+    .footer-inner p { margin: 0; }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; }
+      .book-figure { width: min(70%, 300px); }
+      .approach-grid { grid-template-columns: 1fr; }
+      .strand-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 1.4rem, 1120px); }
+      .header-inner { align-items: flex-start; flex-direction: column; padding: .9rem 0; gap: .55rem; }
+      .main-nav { gap: .85rem; }
+      .hero { padding: 2.7rem 0 3rem; }
+      .book-figure { width: min(82%, 280px); }
+      .quick-facts { grid-template-columns: 1fr; }
+      .quick-facts div + div { border-left: 0; border-top: 1px solid var(--line); }
+      .strand-grid, .format-grid { grid-template-columns: 1fr; }
+      .actions { align-items: stretch; flex-direction: column; }
+      .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+<style>
+.strand-card:nth-child(1){background:#eff6f0;border-top:4px solid #25834c}
+.strand-card:nth-child(2){background:#edf4f7;border-top:4px solid #1678be}
+.strand-card:nth-child(3){background:#faf0f0;border-top:4px solid #b52849}
+.strand-card:nth-child(4){background:#f1f0f5;border-top:4px solid #7844a2}
+.book-figure .cover-fallback{background:#102c3a;color:#fff;padding:3rem 1.6rem;min-height:360px;display:grid;align-content:center;box-shadow:var(--shadow);border-radius:.25rem}
+.cover-fallback h2{color:#fff}.cover-fallback p{color:#c9eff0}.cover-fallback[hidden]{display:none}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="/"><img src="well-connected-favicon.svg" alt="" width="38" height="38"><span>Well Connected</span></a><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="#inside">Contents</a><a href="#formats">Read and download</a></nav></div></header>
+<main id="main">
+<div class="wrap"><section class="hero" aria-labelledby="book-title">
+<div class="hero-copy"><p class="eyebrow">Leaving Certificate · Ordinary and Higher Level</p><h1 id="book-title">Well Connected Physics</h1><p class="tagline">Observe. Model. Investigate. Connect.</p>
+<p>A Physics book by Ronan Downes. Explore the physical world through questions, experiments, diagrams and mathematical models.</p>
+<div class="actions"><a class="button button-primary" href="read.html">Read the book online</a><a class="button button-secondary" href="#inside">Explore the contents</a></div>
+<p class="hero-note">Based on the specification introduced in September 2025. Teaching content is being developed; the chapter structure is in place.</p></div>
+<figure class="book-figure"><img id="cover" class="book-cover" src="well-connected-physics-cover.webp" alt="Well Connected Physics, Leaving Certificate, by Ronan Downes" width="1056" height="1408" fetchpriority="high" hidden><div id="cover-fallback" class="cover-fallback"><p>Leaving Certificate</p><h2>Well Connected Physics</h2><p>Ronan Downes</p></div><figcaption>Leaving Certificate Physics</figcaption></figure>
+</section>
+<div class="quick-facts"><div><strong>4 contextual strands</strong>25 chapters</div><div><strong>Nature of Science</strong>Integrated throughout</div><div><strong>Ordinary and Higher Level</strong>One connected textbook</div></div></div>
+<section class="section section-white" id="inside"><div class="wrap"><div class="section-heading"><h2>Inside the book</h2><p>Explore the four strands. Scientific inquiry, evidence, modelling and measurement connect them all.</p></div>
+<div class="strand-grid">
+<a class="card strand-card" href="strand-1.html"><h3>Forces and Motion</h3><p>Motion, forces, elasticity, energy, gravity and circular motion.</p></a>
+<a class="card strand-card" href="strand-2.html"><h3>Wave Motion and Energy Transfer</h3><p>Heat, waves, light, sound and superposition.</p></a>
+<a class="card strand-card" href="strand-3.html"><h3>Electric and Magnetic Fields and their Interactions</h3><p>Charge, fields, circuits, motors and induction.</p></a>
+<a class="card strand-card" href="strand-4.html"><h3>Modern Physics — Atomic and Nuclear</h3><p>Electrons, photons, atoms, radioactivity and nuclear energy.</p></a>
+</div><p class="course-note">Technology, health and sustainability provide contexts for learning throughout the course.</p></div></section>
+<section class="section" id="formats"><div class="wrap"><div class="section-heading"><h2>Read and download</h2></div><div class="format-grid">
+<div class="card format-card"><h3>Online textbook</h3><p>Native PreTeXt navigation, mathematical notation, worked examples and tasks as chapters develop.</p><a class="button button-primary" href="read.html">Read online</a></div>
+<div class="card format-card"><h3>Print edition</h3><p>The textbook PDF is not yet published.</p><p id="pdf-link"></p></div></div>
+<p class="course-note"><a href="https://curriculumonline.ie/senior-cycle/senior-cycle-subjects/physics/">Official Physics specification and assessment guidance</a></p></div></section>
+</main><footer class="site-footer"><div class="wrap footer-inner"><p>Ronan Downes · Well Connected Physics</p><a href="/">Back to home</a></div></footer>
+<script>
+const cover=document.getElementById('cover');const reveal=()=>{cover.hidden=false;document.getElementById('cover-fallback').hidden=true};cover.addEventListener('load',reveal);if(cover.complete&&cover.naturalWidth)reveal();
+fetch('downloads/well-connected-physics.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('content-type')?.includes('pdf')){const a=document.createElement('a');a.href='downloads/well-connected-physics.pdf';a.download='';a.className='button button-secondary';a.textContent='Download the PDF';const host=document.getElementById('pdf-link');host.previousElementSibling.hidden=true;host.append(a)}}).catch(()=>{});
+</script></body></html>
