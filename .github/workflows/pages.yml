@@ -64,9 +64,31 @@ jobs:
           for n in 1 2 3 4; do test -s "output/web/strand-$n.html"; done
           cp output/web/index.html output/web/read.html
           cp assets/landing.html output/web/index.html
-          if [ -f assets/well-connected-physics-cover.webp ]; then
-            cp assets/well-connected-physics-cover.webp output/web/
-          fi
+          test -s assets/well-connected-physics-cover.webp
+          cp assets/well-connected-physics-cover.webp output/web/
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          from lxml import html
+          root = Path('output/web')
+          page = root / 'well-connected-physics-3.html'
+          source = page.read_text(encoding='utf-8')
+          tree = html.fromstring(source)
+          sections = tree.xpath('//*[@id="well-connected-physics-3"]')
+          assert len(sections) == 1, 'Expected one front-matter container'
+          pattern = r'<(?:section|article|div)\b[^>]*\bid=["\x27]well-connected-physics-3["\x27][^>]*>'
+          match = re.search(pattern, source, flags=re.I)
+          assert match, 'Cannot locate front-matter opening tag'
+          cover = '<img data-wcp-cover="true" src="well-connected-physics-cover.webp" alt="Well Connected Physics — Leaving Certificate, by Ronan Downes" style="display:block;width:min(100%,27rem);max-width:100%;height:auto;margin:0 auto 1.25rem" fetchpriority="high"/>'
+          style = '<style>#well-connected-physics-3 > .heading,#well-connected-physics-3 > .author{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}</style>'
+          source = source[:match.end()] + cover + source[match.end():]
+          source = source.replace('</head>', style + '</head>', 1)
+          page.write_text(source, encoding='utf-8')
+          verified = html.fromstring(page.read_text(encoding='utf-8'))
+          images = verified.xpath('//*[@id="well-connected-physics-3"]//img[@data-wcp-cover]')
+          assert len(images) == 1 and (root / images[0].get('src')).is_file()
+          print('Verified Physics front matter contains the original cover and image file.')
+          PY
           test -s output/web/read.html
           test -s output/web/index.html
       - uses: actions/upload-pages-artifact@v3
