@@ -91,6 +91,27 @@ jobs:
           PY
           test -s output/web/read.html
           test -s output/web/index.html
+      - name: Install LaTeX and build the Physics print edition
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra poppler-utils
+          pretext build print
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          import subprocess
+          candidates = sorted(Path('output/print').rglob('*.pdf'))
+          assert candidates, 'PreTeXt produced no print PDF'
+          source = max(candidates, key=lambda p: p.stat().st_size)
+          assert source.stat().st_size > 10000 and source.open('rb').read(5) == b'%PDF-'
+          subprocess.run(['pdfinfo', str(source)], check=True)
+          dest = Path('output/web/downloads/well-connected-physics.pdf')
+          dest.parent.mkdir(parents=True, exist_ok=True)
+          shutil.copy2(source, dest)
+          print('Published print edition:', dest)
+          PY
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output/web
