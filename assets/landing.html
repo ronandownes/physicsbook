@@ -2,7 +2,7 @@
 <html lang="en-IE">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Leaving Certificate · Ordinary and Higher Level"><title>Well Connected Physics | Book home</title>
+<meta name="description" content="Leaving Certificate · Ordinary and Higher Level"><title>Well Connected Physics | Book cover</title>
 <link rel="icon" href="well-connected-favicon.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:light;--ink:#243541;--muted:#576b78;--line:#dce4e7;--blue:#174b68}
@@ -33,10 +33,9 @@ p{margin:0 0 1rem;color:var(--muted)}.author{margin-bottom:1.3rem;font-size:.95r
 </div></header>
 <main id="main">
 <section class="book-intro" aria-labelledby="book-title">
-<a class="cover-link" href="physics-preface.html" aria-label="Open the Physics book"><img class="cover" src="well-connected-physics-cover.webp?v=network-20261202" alt="Well Connected Physics book cover" width="1024" height="1536" fetchpriority="high"></a>
+<a class="cover-link" href="well-connected-physics.html" aria-label="Open the Physics book"><img class="cover" src="well-connected-physics-cover.webp?v=network-20261202" alt="Well Connected Physics book cover" width="1024" height="1536" fetchpriority="high"></a>
 <div class="book-actions"><h1 id="book-title">Physics</h1><p>Leaving Certificate · Ordinary and Higher Level</p><p class="author">Ronan Downes</p>
-<div class="actions" id="formats"><a class="action" href="physics-preface.html">Open book<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6M16 12H4"/></svg></a><a class="action secondary" href="well-connected-physics.html">Contents</a><a class="action secondary" id="pdf-link" href="downloads/well-connected-physics.pdf" download hidden>Download PDF</a></div>
-<p class="reference-links" id="pdf-status">The print PDF is not yet available.</p>
+<div class="actions" id="formats"><a class="action" href="well-connected-physics.html">Open book<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6M16 12H4"/></svg></a><!--PDF_ACTION--></div>
 </div></section>
 <details class="about" id="inside"><summary>Explore the four strands</summary>
 <section><h2>Contents</h2><ul>
@@ -48,13 +47,6 @@ p{margin:0 0 1rem;color:var(--muted)}.author{margin-bottom:1.3rem;font-size:.95r
 <section><h2>About this book</h2><p>Based on the specification introduced in September 2025. Teaching content is being developed; the chapter structure is in place.</p><p><a href="https://curriculumonline.ie/senior-cycle/senior-cycle-subjects/physics/">Official Physics specification and assessment guidance</a></p></section>
 </details>
 </main>
-<script>
-fetch('downloads/well-connected-physics.pdf',{method:'HEAD'}).then(response=>{
-  if(response.ok&&response.headers.get('content-type')?.includes('pdf')){
-    document.getElementById('pdf-link').hidden=false;
-    document.getElementById('pdf-status').hidden=true;
-  }
-}).catch(()=>{});
-</script>
+
 </body>
 </html>

@@ -50,7 +50,7 @@ jobs:
                   continue
               s=re.sub(r'<link\b[^>]*\brel\s*=\s*["\x27][^"\x27]*\bicon\b[^"\x27]*["\x27][^>]*>', '', s, flags=re.I)
               s=s.replace('</head>', '<link rel="icon" type="image/svg+xml" href="well-connected-favicon.svg"/>\n</head>', 1)
-              s=s.replace('</body>', '<script defer src="quick-links.js"></script>\n</body>', 1)
+              s=s.replace('</body>', '<script defer src="quick-links.js?v=cover-contents-20261202"></script>\n</body>', 1)
               p.write_text(s, encoding='utf-8')
               count+=1
           assert count >= 25, f'Only {count} HTML pages branded'
@@ -62,7 +62,8 @@ jobs:
           set -euo pipefail
           test -s output/web/index.html
           for n in 1 2 3 4; do test -s "output/web/strand-$n.html"; done
-          cp output/web/index.html output/web/read.html
+          test -s output/web/well-connected-physics.html
+          cp output/web/well-connected-physics.html output/web/read.html
           cp assets/landing.html output/web/index.html
           test -s assets/well-connected-physics-cover.webp
           cp assets/well-connected-physics-cover.webp output/web/
@@ -112,6 +113,20 @@ jobs:
           shutil.copy2(source, dest)
           print('Published print edition:', dest)
           PY
+      - name: Link the available Physics PDF from the cover page
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          root = Path('output/web')
+          page = root / 'index.html'
+          landing = page.read_text(encoding='utf-8')
+          assert '<!--PDF_ACTION-->' in landing
+          pdf = root / 'downloads/well-connected-physics.pdf'
+          action = '<a class="action secondary" href="downloads/well-connected-physics.pdf" download>Download PDF</a>' if pdf.is_file() else '<span class="reference-links">PDF not yet available</span>'
+          page.write_text(landing.replace('<!--PDF_ACTION-->', action), encoding='utf-8')
+          assert (root / 'read.html').stat().st_size > 5000, 'Reader alias must contain the book contents'
+          assert 'well-connected-physics.html' in landing
+          PYCODE
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output/web
