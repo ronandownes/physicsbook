@@ -80,7 +80,7 @@ jobs:
           pattern = r'<(?:section|article|div)\b[^>]*\bid=["\x27]well-connected-physics-3["\x27][^>]*>'
           match = re.search(pattern, source, flags=re.I)
           assert match, 'Cannot locate front-matter opening tag'
-          cover = '<img data-wcp-cover="true" src="well-connected-physics-cover.webp?v=network-20261202" width="1024" height="1536" alt="Well Connected Physics — Leaving Certificate, by Ronan Downes" style="display:block;width:min(100%,27rem);max-width:100%;height:auto;margin:0 auto 1.25rem" fetchpriority="high"/>'
+          cover = '<img data-wcp-cover="true" src="well-connected-physics-cover.webp?v=author-20261202" width="1024" height="1536" alt="Well Connected Physics — Leaving Certificate, by Ronan Downes" style="display:block;width:min(100%,27rem);max-width:100%;height:auto;margin:0 auto 1.25rem" fetchpriority="high"/>'
           style = '<style>#well-connected-physics-3 > .heading,#well-connected-physics-3 > .author{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}</style>'
           source = source[:match.end()] + cover + source[match.end():]
           source = source.replace('</head>', style + '</head>', 1)
@@ -110,7 +110,13 @@ jobs:
           subprocess.run(['pdfinfo', str(source)], check=True)
           dest = Path('output/web/downloads/well-connected-physics.pdf')
           dest.parent.mkdir(parents=True, exist_ok=True)
-          shutil.copy2(source, dest)
+          from pypdf import PdfWriter
+          writer = PdfWriter()
+          writer.append("assets/physics-cover.pdf")
+          writer.append(str(source))
+          writer.add_metadata({"/Title": "Well Connected Physics", "/Author": "Ronan Downes"})
+          with dest.open("wb") as stream:
+              writer.write(stream)
           print('Published print edition:', dest)
           PY
       - name: Link the available Physics PDF from the cover page

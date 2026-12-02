@@ -103,7 +103,7 @@
     },{once:true});
     cover.addEventListener("error",()=>cover.remove(),{once:true});
     front.prepend(cover);
-    cover.src="well-connected-physics-cover.webp?v=network-20261202";
+    cover.src="well-connected-physics-cover.webp?v=author-20261202";
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
