@@ -79,15 +79,15 @@ jobs:
           pattern = r'<(?:section|article|div)\b[^>]*\bid=["\x27]well-connected-physics-3["\x27][^>]*>'
           match = re.search(pattern, source, flags=re.I)
           assert match, 'Cannot locate front-matter opening tag'
-          cover = '<img data-wcp-cover="true" src="well-connected-physics-cover.webp" alt="Well Connected Physics — Leaving Certificate, by Ronan Downes" style="display:block;width:min(100%,27rem);max-width:100%;height:auto;margin:0 auto 1.25rem" fetchpriority="high"/>'
+          cover = '<img data-wcp-cover="true" src="well-connected-physics-cover.webp?v=network-20261202" width="1024" height="1536" alt="Well Connected Physics — Leaving Certificate, by Ronan Downes" style="display:block;width:min(100%,27rem);max-width:100%;height:auto;margin:0 auto 1.25rem" fetchpriority="high"/>'
           style = '<style>#well-connected-physics-3 > .heading,#well-connected-physics-3 > .author{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}</style>'
           source = source[:match.end()] + cover + source[match.end():]
           source = source.replace('</head>', style + '</head>', 1)
           page.write_text(source, encoding='utf-8')
           verified = html.fromstring(page.read_text(encoding='utf-8'))
           images = verified.xpath('//*[@id="well-connected-physics-3"]//img[@data-wcp-cover]')
-          assert len(images) == 1 and (root / images[0].get('src')).is_file()
-          print('Verified Physics front matter contains the original cover and image file.')
+          assert len(images) == 1 and (root / images[0].get('src').split('?', 1)[0]).is_file()
+          print('Verified Physics front matter contains the current cover and image file.')
           PY
           test -s output/web/read.html
           test -s output/web/index.html

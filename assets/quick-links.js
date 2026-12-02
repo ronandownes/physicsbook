@@ -69,13 +69,15 @@
 })();
 
 
-/* Display the original Physics cover on the native PreTeXt front-matter page. */
+/* Display the current Physics cover on the native PreTeXt front-matter page. */
 (function wcpFrontCover(){
   function init(){
     const front=document.querySelector("#ptx-content > section.frontmatter");
     if(!front||front.querySelector("[data-wcp-cover]"))return;
     const cover=document.createElement("img");
     cover.dataset.wcpCover="true";
+    cover.width=1024;
+    cover.height=1536;
     cover.alt="Well Connected Physics — Leaving Certificate, Ordinary and Higher Level, by Ronan Downes";
     cover.style.cssText="display:block;width:min(100%,27rem);max-width:100%;height:auto;margin:0 auto 1.25rem";
     cover.fetchPriority="high";
@@ -86,7 +88,7 @@
     },{once:true});
     cover.addEventListener("error",()=>cover.remove(),{once:true});
     front.prepend(cover);
-    cover.src="well-connected-physics-cover.webp";
+    cover.src="well-connected-physics-cover.webp?v=network-20261202";
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
